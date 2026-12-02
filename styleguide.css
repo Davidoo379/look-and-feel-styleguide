@@ -1295,6 +1295,10 @@
       border-radius: 999em;
       padding: .5em 1em .5em 1em;
 
+      label {
+         width: 100%;
+      }
+
       &:focus-within,
       &:hover {
          background-color: var(--background-light);
