@@ -852,15 +852,21 @@
 
    /* MARK: checkbox */
    .hollow-checkbox {
-      width: 1.5rem;
-      height: 1.5rem;
       appearance: none;
-      border: 0.25rem solid #322F2F;
-      border-radius: 4px;
-      grid-row: 1 / span 2;
+      cursor: pointer;
+      width: 1.5em;
+      height: 1.5em;
+
+      aspect-ratio: 1/1;
+      border: .25em solid var(--background-dark);
+      border-radius: .25em;
 
       &:checked {
-         background-color: #322F2F;
+         border-radius: .25em;
+         background-image: linear-gradient(var(--background-dark));
+         background-repeat: no-repeat;
+         background-position: center;
+         background-size: 70% 70%;
       }
    }
 
