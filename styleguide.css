@@ -116,7 +116,7 @@
       /* MARK: cards */
       --card-border: light-dark(hsl(from var(--base-bleached-silk) h s calc(l * 0.9)),
             hsl(from var(--base-eclipse) h s calc(l * 0.9)));
-      --card-shadow: hsl(from var(--base-eclipse) h s l / 5%);
+      --card-shadow: light-dark(hsl(from var(--base-eclipse) h s l / 5%), hsl(from var(--base-bleached-silk) h s l / 5%));
 
       /* MARK: text */
       --text-darkest: light-dark(hsl(from var(--base-bleached-silk) h s calc(l * 0.3)),
