@@ -1270,6 +1270,7 @@
    /* MARK: text field */
    input[type="email"],
    input[type="tel"],
+   input[type="number"],
    input[type="text"],
    textarea,
    input[type="password"] {
@@ -1285,12 +1286,22 @@
          font-weight: 100;
       }
 
-      &:user-invalid {
+      &:user-invalid:not(:focus-within) {
          border-color: var(--text-pink-light);
+
+         @media (prefers-reduced-motion: no-preference) {
+            animation-name: --shake;
+            animation-duration: 0.2s;
+         }
       }
 
-      &:user-valid {
+      &:user-valid:not(:focus-within) {
          border-color: var(--text-green-light);
+
+         @media (prefers-reduced-motion: no-preference) {
+            animation-name: --happy-jump;
+            animation-duration: 0.5s;
+         }
       }
    }
 
@@ -1327,6 +1338,7 @@
       grid-template-columns: 200px min-content;
       grid-template-rows: min-content min-content;
       place-items: center;
+      width: max-content;
 
       label {
          grid-column: 1/2;
@@ -1347,7 +1359,37 @@
             border-color: var(--text-darkest);
             outline: none;
          }
+
+         &:user-invalid:not(:focus-within) {
+            @media (prefers-reduced-motion: no-preference) {
+               animation-name: --shake;
+               animation-duration: 0s;
+            }
+         }
+
+         &:user-valid:not(:focus-within) {
+            @media (prefers-reduced-motion: no-preference) {
+               animation-name: --happy-jump;
+               animation-duration: 0s;
+            }
+         }
       }
+
+      &:has(input:user-invalid:not(:focus-within)) {
+         @media (prefers-reduced-motion: no-preference) {
+            animation-name: --shake;
+            animation-duration: 0.2s;
+         }
+      }
+
+      &:has(input:user-valid:not(:focus-within)) {
+         @media (prefers-reduced-motion: no-preference) {
+            animation-name: --happy-jump;
+            animation-duration: 0.5s;
+         }
+      }
+
+
 
       &:has(input:focus) button {
          border-color: var(--text-darkest);
@@ -1391,6 +1433,51 @@
    .horizontal-layout {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(30em, 1fr));
+   }
+
+   @keyframes --shake {
+      0% {
+         translate: 1em 0em;
+      }
+
+      25% {
+         translate: -0.9em 0em;
+      }
+
+      50% {
+         translate: 0.5em 0em;
+      }
+
+      75% {
+         translate: -0.3em 0em;
+      }
+
+      90% {
+         translate: 0.1em 0em;
+      }
+
+      100% {
+         translate: 0em 0em;
+      }
+   }
+
+   @keyframes --happy-jump {
+      0% {
+         scale: 1;
+      }
+
+      10% {
+         scale: 0.5;
+      }
+
+      30% {
+         scale: 1.05;
+      }
+
+      100% {
+         translate: 0em 0em;
+         scale: 1;
+      }
    }
 
 }

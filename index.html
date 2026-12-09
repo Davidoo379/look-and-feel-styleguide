@@ -7,6 +7,7 @@
   <title>[Pediaconnect] - Styleguide</title>
   <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="styleguide.css">
+  <script src="index.js" defer></script>
 </head>
 
 <body>
@@ -736,7 +737,7 @@
         </code>
           <label>
             Email:
-            <input type="email" placeholder="my@mail.com">
+            <input type="email" placeholder="my@mail.com" required>
           </label>
         </div>
 
@@ -811,7 +812,7 @@
         </code>
           <label>
             Tel:
-            <input type="tel">
+            <input type="tel" pattern="[0-9+ ()\-]{6,20}" placeholder="612345678" required>
           </label>
         </div>
       </form>
