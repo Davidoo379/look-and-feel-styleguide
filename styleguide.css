@@ -501,7 +501,7 @@
       }
 
       &.card-layout-opportunity {
-         grid-template-columns: 1fr 25%;
+         grid-template-columns: 1fr 30%;
          grid-template-rows: min-content 1fr min-content 1fr;
          row-gap: 20px;
 
