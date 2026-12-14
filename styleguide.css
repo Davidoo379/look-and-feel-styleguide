@@ -614,6 +614,11 @@
             grid-column: 2/-1;
          }
 
+         .card-hint {
+            grid-column: 3/4;
+            grid-row: 6/-1;
+         }
+
 
       }
 
