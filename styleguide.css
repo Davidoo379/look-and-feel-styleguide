@@ -150,7 +150,7 @@
       --text-blue-light: light-dark(hsl(from var(--base-xavier-blue) h s calc(l * 0.9)),
             hsl(from var(--base-xavier-blue) h s calc(l * 0.6)));
 
-      --text-blue-darkest: light-dark(#294859),(#c2e1f2);
+      --text-blue-darkest: light-dark ((#294859), (#c2e1f2));
 
 
       /* Mark: typografie */
